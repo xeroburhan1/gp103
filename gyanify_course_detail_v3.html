@@ -1,0 +1,462 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{font-family:'Plus Jakarta Sans',sans-serif}
+:root{
+  --p:#5B21B6;--p2:#7C3AED;--p3:#A78BFA;--p4:#EDE9FE;--p5:#F5F3FF;
+  --d:#0F0A1E;--d2:#1E1B4B;
+  --t1:#111827;--t2:#4B5563;--t3:#9CA3AF;
+  --brd:#E5E0FF;--brd2:#F0EEFF;
+  --grn:#059669;--grn2:#D1FAE5;--grn3:#065F46;
+  --amb:#D97706;--amb2:#FEF3C7;--amb3:#92400E;
+  --bg:#F7F6FF;--wh:#fff;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none}
+
+.page{background:var(--bg);min-height:100vh}
+
+.topnav{background:var(--wh);border-bottom:1px solid var(--brd);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.tnl{display:flex;align-items:center;gap:10px}
+.backbtn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--p);background:var(--p5);border:1.5px solid var(--brd);border-radius:8px;padding:7px 14px}
+.backbtn:hover{background:var(--p4)}
+.coursetitle{font-size:13px;font-weight:700;color:var(--t2);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnr{display:flex;align-items:center;gap:10px}
+.tnr .price-pill{font-size:14px;font-weight:800;color:var(--p)}
+.enroll-nav{padding:9px 22px;border-radius:8px;background:var(--p);color:var(--wh);font-size:13px;font-weight:800}
+.enroll-nav:hover{background:var(--p2)}
+
+.hero-band{background:var(--d2);padding:40px 40px 0}
+.hero-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:end}
+.hero-left{padding-bottom:40px}
+.crumb{font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.crumb span{color:rgba(255,255,255,0.6)}
+.crumb i{font-size:11px}
+.hero-badges{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.hbadge{font-size:11px;font-weight:700;padding:4px 12px;border-radius:100px}
+.hbadge.beg{background:#D1FAE5;color:#065F46}
+.hbadge.ac{background:var(--p4);color:#3C3489}
+.hero-left h1{font-size:28px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px}
+.hero-left .desc{font-size:14px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:20px;max-width:580px}
+.hero-meta-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.hm-item{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,0.55)}
+.hm-item i{font-size:14px;color:var(--p3)}
+.hm-item strong{color:rgba(255,255,255,0.85);font-weight:700}
+.inst-chip{display:flex;align-items:center;gap:8px;margin-top:4px}
+.inst-chip-av{width:28px;height:28px;border-radius:50%;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--p)}
+.inst-chip span{font-size:13px;color:rgba(255,255,255,0.6)}
+.inst-chip strong{color:rgba(255,255,255,0.9);font-weight:700}
+
+.hero-buy-card{background:var(--wh);border-radius:16px 16px 0 0;overflow:hidden;margin-bottom:0}
+.buy-preview{background:var(--d);min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;position:relative}
+.buy-preview-icon{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.12);border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+.buy-preview-icon:hover{background:rgba(255,255,255,0.2)}
+.buy-preview small{font-size:11px;color:rgba(255,255,255,0.45);font-weight:600}
+.buy-body{padding:20px}
+.buy-price-row{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.buy-price{font-size:28px;font-weight:900;color:var(--d)}
+.buy-old{font-size:14px;color:var(--t3);text-decoration:line-through;font-weight:400}
+.buy-save{font-size:11px;font-weight:800;color:#fff;background:var(--grn);padding:3px 8px;border-radius:6px}
+.buy-urgency{font-size:11px;font-weight:700;color:#DC2626;display:flex;align-items:center;gap:4px;margin-bottom:14px}
+.buy-urgency i{font-size:12px}
+.buy-enroll-btn{width:100%;padding:14px;border-radius:12px;background:var(--p);color:#fff;font-size:15px;font-weight:800;margin-bottom:10px}
+.buy-enroll-btn:hover{background:var(--p2)}
+.buy-guar{font-size:11px;color:var(--t3);display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:18px}
+.buy-guar i{color:var(--grn);font-size:13px}
+.buy-includes{}
+.bi-title{font-size:11px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.bi-item{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--brd2);font-size:13px;color:var(--t2)}
+.bi-item:last-child{border:none}
+.bi-item i{font-size:16px;color:var(--p3);width:18px;flex-shrink:0}
+
+.content-area{max-width:1060px;margin:0 auto;padding:36px 40px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start}
+.main-col{}
+.side-col{position:sticky;top:76px}
+.side-buy-card{display:none}
+
+.section-card{background:var(--wh);border:1px solid var(--brd);border-radius:16px;margin-bottom:20px;overflow:hidden}
+.sc-header{padding:20px 24px;border-bottom:1px solid var(--brd2);display:flex;align-items:center;gap:10px}
+.sc-header h2{font-size:16px;font-weight:800;color:var(--d);margin:0}
+.sc-header-icon{width:36px;height:36px;border-radius:10px;background:var(--p4);display:flex;align-items:center;justify-content:center;color:var(--p);font-size:16px;flex-shrink:0}
+.sc-body{padding:20px 24px}
+
+.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wl-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--t2);line-height:1.45}
+.wl-item i{font-size:14px;color:var(--p);flex-shrink:0;margin-top:1px}
+
+.mcq-explainer{background:var(--p5);border:1.5px solid var(--brd);border-radius:12px;padding:16px 18px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.mcq-exp-icon{width:40px;height:40px;border-radius:10px;background:var(--p4);display:flex;align-items:center;justify-content:center;color:var(--p);font-size:18px;flex-shrink:0}
+.mcq-exp-icon i{font-size:20px}
+.mcq-exp-t{font-size:14px;font-weight:800;color:var(--d);margin-bottom:3px}
+.mcq-exp-d{font-size:13px;color:var(--t2);line-height:1.5}
+.mcq-exp-d strong{color:var(--p);font-weight:800}
+
+.curr-summary{display:flex;gap:20px;padding:0 0 16px;margin-bottom:4px;border-bottom:1px solid var(--brd2)}
+.cs-item{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2)}
+.cs-item i{font-size:15px;color:var(--p3)}
+
+.module{border-bottom:1px solid var(--brd2)}
+.module:last-child{border:none}
+.mod-row{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background .15s}
+.mod-row:hover{background:var(--bg)}
+.mod-left{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.mod-num{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.mod-num.done{background:var(--grn2);color:var(--grn3)}
+.mod-num.active{background:var(--p4);color:#3C3489}
+.mod-num.locked{background:#F3F4F6;color:var(--t3)}
+.mod-info{min-width:0}
+.mod-name{font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mod-name.locked{color:var(--t3)}
+.mod-sub{font-size:11px;color:var(--t3);margin-top:2px;display:flex;align-items:center;gap:8px}
+.mod-sub i{font-size:11px}
+.mod-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.status-pill{font-size:10px;font-weight:800;padding:3px 10px;border-radius:100px;display:flex;align-items:center;gap:4px}
+.status-pill i{font-size:10px}
+.sp-done{background:var(--grn2);color:var(--grn3)}
+.sp-active{background:var(--amb2);color:var(--amb3)}
+.sp-locked{background:#F3F4F6;color:var(--t3)}
+.mod-toggle{font-size:16px;color:var(--t3);transition:transform .2s}
+.mod-toggle.open{transform:rotate(180deg)}
+
+.lesson-panel{background:#FAFAF8;border-top:1px solid var(--brd2)}
+.lesson-row{padding:10px 16px 10px 60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #F0EEFF}
+.lesson-row:last-child{border:none}
+.lr-left{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.lr-left i{font-size:14px;flex-shrink:0}
+.lr-left i.vi{color:var(--p3)}
+.lr-left i.fi{color:#6B7280}
+.lr-left i.li{color:#D1D5DB}
+.lr-name{font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr-name.locked{color:#D1D5DB}
+.free-tag{font-size:10px;font-weight:800;background:var(--grn2);color:var(--grn3);padding:2px 7px;border-radius:100px;margin-left:6px;flex-shrink:0}
+.lr-right{font-size:11px;color:var(--t3);flex-shrink:0;margin-left:12px}
+
+.mcq-row{padding:10px 16px 10px 60px;background:#FFFBEB;border-top:1px solid #FEF3C7;display:flex;align-items:center;justify-content:space-between}
+.mcq-r-left{display:flex;align-items:center;gap:8px}
+.mcq-r-left i{font-size:16px;color:var(--amb)}
+.mcq-r-body{}
+.mcq-r-title{font-size:13px;font-weight:700;color:var(--amb3)}
+.mcq-r-sub{font-size:11px;color:#B45309;margin-top:1px}
+.mcq-r-status{font-size:11px;font-weight:800}
+.mcq-r-status.done{color:var(--grn)}
+.mcq-r-status.pend{color:var(--amb)}
+.mcq-r-status.lock{color:var(--t3)}
+
+.inst-section{background:var(--d2);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.inst-top{display:grid;grid-template-columns:180px 1fr;align-items:stretch}
+.inst-photo{background:var(--d);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 16px 0;position:relative;min-height:220px}
+.inst-av-big{width:100px;height:100px;border-radius:50%;border:3px solid rgba(167,139,250,0.5);background:#2D1B69;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:rgba(255,255,255,0.7);margin-bottom:12px}
+.inst-photo-label{font-size:10px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;text-align:center;margin-bottom:16px}
+.inst-info{padding:24px 24px 24px}
+.inst-tag{font-size:10px;font-weight:800;color:var(--p3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.inst-name{font-size:22px;font-weight:900;color:#fff;margin-bottom:4px}
+.inst-role{font-size:14px;font-weight:700;color:var(--p3);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.inst-role i{font-size:13px}
+.inst-univ{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:16px;display:flex;align-items:center;gap:5px}
+.inst-univ i{font-size:13px;color:rgba(167,139,250,0.6)}
+.inst-stats-row{display:flex;gap:12px;margin-bottom:16px}
+.istat{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px 14px;text-align:center}
+.istat-n{font-size:18px;font-weight:900;color:#fff}
+.istat-l{font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;font-weight:600}
+.inst-bio{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65}
+.inst-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ichip{padding:5px 12px;border-radius:100px;border:1px solid rgba(255,255,255,0.15);font-size:11px;color:rgba(255,255,255,0.55);font-weight:600;display:flex;align-items:center;gap:4px}
+.ichip i{font-size:12px;color:var(--p3)}
+
+.side-buy-card{background:var(--wh);border:1px solid var(--brd);border-radius:16px;overflow:hidden}
+</style>
+
+<div class="page">
+
+<div class="topnav">
+  <div class="tnl">
+    <button class="backbtn" onclick="sendPrompt('Go back to the landing page')"><i class="ti ti-arrow-left" style="font-size:14px" aria-hidden="true"></i> Courses</button>
+    <i class="ti ti-chevron-right" style="font-size:12px;color:var(--t3)" aria-hidden="true"></i>
+    <span class="coursetitle">Basic Grammar For All</span>
+  </div>
+  <div class="tnr">
+    <span class="price-pill">৳500 <span style="font-size:12px;color:var(--t3);text-decoration:line-through;font-weight:400;margin-left:2px">৳700</span></span>
+    <button class="enroll-nav" onclick="alert('Enrolled! Welcome to Gyanify')">Enroll Now</button>
+  </div>
+</div>
+
+<div class="hero-band">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="crumb">Courses <i class="ti ti-chevron-right" aria-hidden="true"></i> <span>Academic</span> <i class="ti ti-chevron-right" aria-hidden="true"></i> <span>Basic Grammar For All</span></div>
+      <div class="hero-badges">
+        <span class="hbadge beg"><i class="ti ti-plant" style="font-size:10px;margin-right:3px" aria-hidden="true"></i>Beginner</span>
+        <span class="hbadge ac"><i class="ti ti-books" style="font-size:10px;margin-right:3px" aria-hidden="true"></i>Academic</span>
+      </div>
+      <h1>Basic Grammar For All</h1>
+      <p class="desc">Build a solid English grammar foundation — from parts of speech to tenses, articles, and writing. Structured lessons with MCQ tests after every module to ensure you truly learn.</p>
+      <div class="hero-meta-row">
+        <div class="hm-item"><i class="ti ti-star" aria-hidden="true"></i><strong>4.9</strong> ★★★★★</div>
+        <div class="hm-item"><i class="ti ti-users" aria-hidden="true"></i><strong>1,000+</strong> students</div>
+        <div class="hm-item"><i class="ti ti-video" aria-hidden="true"></i><strong>24</strong> video lessons</div>
+        <div class="hm-item"><i class="ti ti-infinity" aria-hidden="true"></i>Lifetime access</div>
+      </div>
+      <div class="inst-chip">
+        <div class="inst-chip-av">NT</div>
+        <span>Instructor: <strong>Nasir Tamzid</strong> — Dept. of English, University of Dhaka</span>
+      </div>
+    </div>
+
+    <div class="hero-buy-card">
+      <div class="buy-preview">
+        <div class="buy-preview-icon"><i class="ti ti-player-play" style="margin-left:3px" aria-hidden="true"></i></div>
+        <small><i class="ti ti-eye" style="font-size:12px;margin-right:3px" aria-hidden="true"></i>Preview this course free</small>
+      </div>
+      <div class="buy-body">
+        <div class="buy-price-row">
+          <span class="buy-price">৳500</span>
+          <span class="buy-old">৳700</span>
+          <span class="buy-save">29% off</span>
+        </div>
+        <div class="buy-urgency"><i class="ti ti-clock" aria-hidden="true"></i>Limited time offer</div>
+        <button class="buy-enroll-btn" onclick="alert('Enrolled! Welcome to Gyanify')">Enroll Now</button>
+        <div class="buy-guar"><i class="ti ti-shield-check" aria-hidden="true"></i>30-day money-back guarantee</div>
+        <div class="buy-includes">
+          <div class="bi-title">What's included</div>
+          <div class="bi-item"><i class="ti ti-video" aria-hidden="true"></i>24 HD video lessons</div>
+          <div class="bi-item"><i class="ti ti-checkup-list" aria-hidden="true"></i>MCQ test after every module</div>
+          <div class="bi-item"><i class="ti ti-file-text" aria-hidden="true"></i>Downloadable lecture sheets</div>
+          <div class="bi-item"><i class="ti ti-infinity" aria-hidden="true"></i>Lifetime access</div>
+          <div class="bi-item"><i class="ti ti-certificate" aria-hidden="true"></i>Completion certificate</div>
+          <div class="bi-item"><i class="ti ti-brand-facebook" aria-hidden="true"></i>Private Facebook support group</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-area">
+  <div class="main-col">
+
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-header-icon"><i class="ti ti-checklist" aria-hidden="true"></i></div>
+        <h2>What you'll learn</h2>
+      </div>
+      <div class="sc-body">
+        <div class="wl-grid">
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>All 8 parts of speech with examples</div>
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>All 12 tenses in context</div>
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>Articles, prepositions & conjunctions</div>
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>Sentence types & structure</div>
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>Common grammar mistakes to avoid</div>
+          <div class="wl-item"><i class="ti ti-check" aria-hidden="true"></i>Write clear emails & paragraphs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mcq-explainer">
+      <div class="mcq-exp-icon"><i class="ti ti-checkup-list" aria-hidden="true"></i></div>
+      <div>
+        <div class="mcq-exp-t">How this course works</div>
+        <div class="mcq-exp-d">Each module ends with an MCQ test. You must score <strong>70% or above</strong> to unlock the next module — so you always move forward with solid knowledge, not just watched videos.</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="sc-header" style="justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="sc-header-icon"><i class="ti ti-layout-list" aria-hidden="true"></i></div>
+          <div>
+            <h2 style="margin-bottom:2px">Course curriculum</h2>
+          </div>
+        </div>
+      </div>
+      <div class="sc-body" style="padding-bottom:8px">
+        <div class="curr-summary">
+          <div class="cs-item"><i class="ti ti-stack-2" aria-hidden="true"></i>5 modules</div>
+          <div class="cs-item"><i class="ti ti-video" aria-hidden="true"></i>24 lessons</div>
+          <div class="cs-item"><i class="ti ti-clock" aria-hidden="true"></i>~4 hours total</div>
+          <div class="cs-item"><i class="ti ti-eye" aria-hidden="true"></i>3 free previews</div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-row" onclick="tog(this)">
+          <div class="mod-left">
+            <div class="mod-num done"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i></div>
+            <div class="mod-info">
+              <div class="mod-name">Module 1 — Parts of Speech</div>
+              <div class="mod-sub"><i class="ti ti-video" aria-hidden="true"></i>5 lessons · 42 min</div>
+            </div>
+          </div>
+          <div class="mod-right">
+            <span class="status-pill sp-done"><i class="ti ti-check" aria-hidden="true"></i>MCQ passed</span>
+            <i class="ti ti-chevron-down mod-toggle open" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="lesson-panel">
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Introduction to parts of speech<span class="free-tag">Free</span></span></div><span class="lr-right">8 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Nouns & pronouns in detail<span class="free-tag">Free</span></span></div><span class="lr-right">10 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Verbs & adjectives</span></div><span class="lr-right">9 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Adverbs, conjunctions & interjections</span></div><span class="lr-right">7 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-file-text fi" aria-hidden="true"></i><span class="lr-name">Lecture sheet — module 1</span></div><span class="lr-right">PDF</span></div>
+          <div class="mcq-row">
+            <div class="mcq-r-left">
+              <i class="ti ti-checkup-list" aria-hidden="true"></i>
+              <div class="mcq-r-body">
+                <div class="mcq-r-title">MCQ Test — Module 1</div>
+                <div class="mcq-r-sub">Required to unlock Module 2</div>
+              </div>
+            </div>
+            <span class="mcq-r-status done"><i class="ti ti-check" style="font-size:11px;margin-right:3px" aria-hidden="true"></i>Passed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-row" onclick="tog(this)">
+          <div class="mod-left">
+            <div class="mod-num active"><i class="ti ti-player-play" style="font-size:12px" aria-hidden="true"></i></div>
+            <div class="mod-info">
+              <div class="mod-name">Module 2 — Tenses: Present & Past</div>
+              <div class="mod-sub"><i class="ti ti-video" aria-hidden="true"></i>5 lessons · 48 min</div>
+            </div>
+          </div>
+          <div class="mod-right">
+            <span class="status-pill sp-active"><i class="ti ti-clock" aria-hidden="true"></i>In progress</span>
+            <i class="ti ti-chevron-down mod-toggle" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="lesson-panel" style="display:none">
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Simple present & present continuous<span class="free-tag">Free</span></span></div><span class="lr-right">11 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Present perfect & perfect continuous</span></div><span class="lr-right">12 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Simple past & past continuous</span></div><span class="lr-right">10 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-player-play vi" aria-hidden="true"></i><span class="lr-name">Past perfect</span></div><span class="lr-right">9 min</span></div>
+          <div class="lesson-row"><div class="lr-left"><i class="ti ti-file-text fi" aria-hidden="true"></i><span class="lr-name">Lecture sheet — module 2</span></div><span class="lr-right">PDF</span></div>
+          <div class="mcq-row">
+            <div class="mcq-r-left">
+              <i class="ti ti-checkup-list" aria-hidden="true"></i>
+              <div class="mcq-r-body">
+                <div class="mcq-r-title">MCQ Test — Module 2</div>
+                <div class="mcq-r-sub">Required to unlock Module 3</div>
+              </div>
+            </div>
+            <span class="mcq-r-status pend">Not attempted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-row" style="cursor:default;opacity:.65">
+          <div class="mod-left">
+            <div class="mod-num locked"><i class="ti ti-lock" style="font-size:12px" aria-hidden="true"></i></div>
+            <div class="mod-info">
+              <div class="mod-name locked">Module 3 — Future Tenses</div>
+              <div class="mod-sub"><i class="ti ti-video" aria-hidden="true"></i>4 lessons · 36 min</div>
+            </div>
+          </div>
+          <div class="mod-right">
+            <span class="status-pill sp-locked"><i class="ti ti-lock" aria-hidden="true"></i>Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-row" style="cursor:default;opacity:.65">
+          <div class="mod-left">
+            <div class="mod-num locked"><i class="ti ti-lock" style="font-size:12px" aria-hidden="true"></i></div>
+            <div class="mod-info">
+              <div class="mod-name locked">Module 4 — Articles, Prepositions & Connectors</div>
+              <div class="mod-sub"><i class="ti ti-video" aria-hidden="true"></i>5 lessons · 44 min</div>
+            </div>
+          </div>
+          <div class="mod-right">
+            <span class="status-pill sp-locked"><i class="ti ti-lock" aria-hidden="true"></i>Locked</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="mod-row" style="cursor:default;opacity:.65">
+          <div class="mod-left">
+            <div class="mod-num locked"><i class="ti ti-lock" style="font-size:12px" aria-hidden="true"></i></div>
+            <div class="mod-info">
+              <div class="mod-name locked">Module 5 — Sentence Structure & Writing</div>
+              <div class="mod-sub"><i class="ti ti-video" aria-hidden="true"></i>5 lessons · 50 min</div>
+            </div>
+          </div>
+          <div class="mod-right">
+            <span class="status-pill sp-locked"><i class="ti ti-lock" aria-hidden="true"></i>Locked</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="inst-section">
+      <div class="inst-top">
+        <div class="inst-photo">
+          <div class="inst-av-big">NT</div>
+          <div class="inst-photo-label">Instructor</div>
+        </div>
+        <div class="inst-info">
+          <div class="inst-tag"><i class="ti ti-user-star" style="font-size:12px;margin-right:4px" aria-hidden="true"></i>Meet your instructor</div>
+          <div class="inst-name">Nasir Tamzid</div>
+          <div class="inst-role"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i>IELTS Expert · Co-Founder, Gyanify</div>
+          <div class="inst-univ"><i class="ti ti-school" aria-hidden="true"></i>Dept. of English, University of Dhaka</div>
+          <div class="inst-stats-row">
+            <div class="istat"><div class="istat-n">2K+</div><div class="istat-l">Students</div></div>
+            <div class="istat"><div class="istat-n">4.9★</div><div class="istat-l">Rating</div></div>
+            <div class="istat"><div class="istat-n">5 yrs</div><div class="istat-l">Teaching</div></div>
+          </div>
+          <div class="inst-bio">One of Bangladesh's most recognized English educators. Nasir's structured, student-first teaching style has helped hundreds achieve band 7+ IELTS scores and communicate confidently in professional settings.</div>
+          <div class="inst-chips">
+            <span class="ichip"><i class="ti ti-checkup-list" aria-hidden="true"></i>IELTS Prep</span>
+            <span class="ichip"><i class="ti ti-book" aria-hidden="true"></i>Grammar</span>
+            <span class="ichip"><i class="ti ti-writing" aria-hidden="true"></i>Academic Writing</span>
+            <span class="ichip"><i class="ti ti-microphone" aria-hidden="true"></i>Spoken English</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="side-col">
+    <div class="side-buy-card" style="display:block;background:var(--wh);border:1px solid var(--brd);border-radius:16px;overflow:hidden">
+      <div class="buy-preview" style="min-height:130px">
+        <div class="buy-preview-icon"><i class="ti ti-player-play" style="margin-left:3px" aria-hidden="true"></i></div>
+        <small><i class="ti ti-eye" style="font-size:12px;margin-right:3px" aria-hidden="true"></i>Preview free</small>
+      </div>
+      <div class="buy-body">
+        <div class="buy-price-row">
+          <span class="buy-price">৳500</span>
+          <span class="buy-old">৳700</span>
+          <span class="buy-save">29% off</span>
+        </div>
+        <div class="buy-urgency"><i class="ti ti-clock" aria-hidden="true"></i>Limited time offer</div>
+        <button class="buy-enroll-btn" onclick="alert('Enrolled! Welcome to Gyanify')">Enroll Now</button>
+        <div class="buy-guar"><i class="ti ti-shield-check" aria-hidden="true"></i>30-day money-back guarantee</div>
+        <div class="buy-includes">
+          <div class="bi-title">What's included</div>
+          <div class="bi-item"><i class="ti ti-video" aria-hidden="true"></i>24 HD video lessons</div>
+          <div class="bi-item"><i class="ti ti-checkup-list" aria-hidden="true"></i>MCQ test every module</div>
+          <div class="bi-item"><i class="ti ti-file-text" aria-hidden="true"></i>Lecture sheets (PDF)</div>
+          <div class="bi-item"><i class="ti ti-infinity" aria-hidden="true"></i>Lifetime access</div>
+          <div class="bi-item"><i class="ti ti-certificate" aria-hidden="true"></i>Certificate</div>
+          <div class="bi-item"><i class="ti ti-brand-facebook" aria-hidden="true"></i>Facebook support group</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function tog(row){
+  var panel=row.nextElementSibling;
+  var icon=row.querySelector('.mod-toggle');
+  if(!panel)return;
+  var open=panel.style.display!=='none';
+  panel.style.display=open?'none':'block';
+  if(icon){icon.classList.toggle('open',!open)}
+}
+</script>
